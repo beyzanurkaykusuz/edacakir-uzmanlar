@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uzman Kadromuz — Psk. Eda Çakır Danışmanlık Merkezi</title>
+  <meta name="description" content="Psk. Eda Çakır Danışmanlık Merkezi uzman psikolog ve psikolojik danışman kadrosu, çalışma alanları ve randevu bağlantıları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Yeşil Açılış Kapağı -->
+  <div class="intro-splash" id="intro-splash" aria-hidden="true">
+    <div class="intro-ring">
+      <img src="assets/logo-eda-cakir.png" alt="Psk. Eda Çakır Danışmanlık Merkezi" />
+    </div>
+    <div class="intro-title">Psk. Eda Çakır</div>
+    <div class="intro-sub">Danışmanlık Merkezi</div>
+    <div class="intro-line"></div>
+    <p class="intro-slogan">Profesyonel destek lüks değil, Eda Çakır Danışmanlık Merkezi ile herkes için ulaşılabilir.</p>
+  </div>
+
+  <main class="container">
+    <header class="center-header">
+      <div class="seal-logo">
+        <img src="assets/logo-eda-cakir.png" alt="Psk. Eda Çakır Danışmanlık Merkezi" />
+      </div>
+      <div>
+        <h1 class="center-title" id="center-name">Psk. Eda Çakır</h1>
+        <div class="center-sub" id="center-subtitle">Danışmanlık Merkezi</div>
+      </div>
+      <p class="center-tagline" id="center-tagline"></p>
+      <div class="header-actions">
+        <a class="btn btn-primary" id="header-wa" target="_blank" rel="noopener">
+          📲 WhatsApp Randevu · <span id="header-phone"></span>
+        </a>
+        <a class="btn btn-outline" id="header-ig" target="_blank" rel="noopener">
+          Instagram
+        </a>
+      </div>
+    </header>
+
+    <div class="filter-bar" id="filter-bar"></div>
+
+    <section class="cards-stack" id="cards-stack" aria-label="Uzman Listesi"></section>
+
+    <footer class="page-footer">
+      <div id="footer-location" style="font-weight: 600;"></div>
+      <div>
+        <a href="panel.html" style="color: #E2C686; font-weight: 700; text-decoration: none;">
+          ⚙️ Uzman Yönetim Paneli
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Uzman Detay Modalı -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close" aria-label="Kapat">&times;</button>
+      <div class="modal-hero">
+        <img class="modal-photo" id="modal-photo" src="" alt="" />
+        <div>
+          <div class="modal-title-role" id="modal-role"></div>
+          <h2 class="modal-name" id="modal-name"></h2>
+          <div class="modal-scopes" id="modal-scopes"></div>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-section">
+          <h3>Uzman Hakkında</h3>
+          <p class="modal-bio" id="modal-bio"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3>Eğitim</h3>
+          <div class="modal-box">
+            <ul class="bullet-list" id="modal-education"></ul>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Terapi Ekolleri &amp; Yaklaşımlar</h3>
+          <div class="chips-wrap" id="modal-approaches"></div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Çalışma Alanları</h3>
+          <div class="chips-wrap" id="modal-areas"></div>
+        </div>
+
+        <div class="modal-section" id="modal-cert-section">
+          <h3>Eğitimler &amp; Sertifikalar</h3>
+          <div class="modal-box">
+            <ul class="bullet-list" id="modal-certs"></ul>
+          </div>
+        </div>
+
+        <div class="modal-section" id="modal-exp-section">
+          <h3>Deneyim</h3>
+          <div class="modal-box">
+            <ul class="bullet-list" id="modal-exp"></ul>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Görüşme Seçenekleri</h3>
+          <div class="chips-wrap" id="modal-sessions"></div>
+        </div>
+
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="modal-wa" target="_blank" rel="noopener">
+            📲 Bu Uzman İçin Randevu Al
+          </a>
+          <button class="btn btn-outline" id="modal-copy-link" type="button">
+            🔗 Uzman Linkini Kopyala
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Bağlantı kopyalandı!</div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const splash = document.getElementById("intro-splash");
+      if (splash) {
+        const hideSplash = () => splash.classList.add("hide");
+        setTimeout(hideSplash, 1500);
+        splash.addEventListener("click", hideSplash);
+      }
+
+      const STORAGE_SPEC_KEY = "eda_cakir_specialists_v1";
+      const STORAGE_CFG_KEY = "eda_cakir_center_v1";
+
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem(STORAGE_CFG_KEY);
+          return saved ? { ...window.CENTER_CONFIG, ...JSON.parse(saved) } : window.CENTER_CONFIG;
+        } catch {
+          return window.CENTER_CONFIG;
+        }
+      }
+
+      function loadSpecialists() {
+        try {
+          const saved = localStorage.getItem(STORAGE_SPEC_KEY);
+          const list = saved ? JSON.parse(saved) : window.DEFAULT_SPECIALISTS;
+          return list
+            .filter((s) => s.visible !== false)
+            .sort((a, b) => (a.order || 999) - (b.order || 999));
+        } catch {
+          return window.DEFAULT_SPECIALISTS;
+        }
+      }
+
+      const config = loadConfig();
+      const specialists = loadSpecialists();
+      let activeFilter = "Tümü";
+      let currentSpecialist = null;
+
+      // Render Center Header
+      document.getElementById("center-name").textContent = config.name;
+      document.getElementById("center-subtitle").textContent = config.subtitle;
+      document.getElementById("center-tagline").textContent = config.tagline;
+      document.getElementById("header-phone").textContent = config.phoneDisplay;
+      document.getElementById("header-wa").href =
+        "https://wa.me/" + config.whatsapp + "?text=" + encodeURIComponent("Merhaba, randevu ve uzmanlar hakkında bilgi almak istiyorum.");
+      document.getElementById("header-ig").href = "https://www.instagram.com/" + config.instagram + "/";
+      document.getElementById("footer-location").textContent = config.location + " · " + config.phoneDisplay;
+
+      // Build Filters
+      const scopeSet = new Set(["Tümü"]);
+      specialists.forEach((s) => {
+        (s.scopes || []).forEach((sc) => scopeSet.add(sc));
+      });
+      const filterBar = document.getElementById("filter-bar");
+
+      function renderFilters() {
+        filterBar.innerHTML = "";
+        scopeSet.forEach((filter) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-pill" + (activeFilter === filter ? " active" : "");
+          btn.textContent = filter;
+          btn.onclick = () => {
+            activeFilter = filter;
+            renderFilters();
+            renderCards();
+          };
+          filterBar.appendChild(btn);
+        });
+      }
+
+      // Render Cards
+      const cardsStack = document.getElementById("cards-stack");
+      function renderCards() {
+        const filtered =
+          activeFilter === "Tümü"
+            ? specialists
+            : specialists.filter((s) => (s.scopes || []).includes(activeFilter));
+
+        cardsStack.innerHTML = "";
+        filtered.forEach((s) => {
+          const card = document.createElement("article");
+          card.className = "specialist-card";
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.onclick = () => openModal(s);
+          card.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openModal(s);
+            }
+          };
+
+          const shortAreas = (s.areas && s.areas.length) ? s.areas.slice(0, 3).join(" · ") : "";
+          const sessionText = (s.sessions && s.sessions.length) ? s.sessions.join(" · ") : "Yüz Yüze & Online";
+
+          card.innerHTML = `
+            <div class="card-avatar-wrap">
+              <img class="card-avatar" src="${escapeAttr(s.photo)}" alt="${escapeAttr(s.name)}" style="object-position: ${escapeAttr(s.photoPosition || "center 20%")};" />
+            </div>
+            <div class="card-body">
+              <div class="card-top-row">
+                <span class="card-role">${escapeHtml(s.title)}</span>
+              </div>
+              <h2 class="card-name">${escapeHtml(s.name)}</h2>
+              <div class="card-meta">
+                <span class="card-meta-dot">✦</span>
+                <span>${escapeHtml(shortAreas)}</span>
+              </div>
+              <div class="card-meta card-meta-session">
+                <span class="card-meta-dot">•</span>
+                <span>${escapeHtml(sessionText)}</span>
+              </div>
+            </div>
+            <div class="card-cta">
+              <span class="card-cta-text">Profili İncele</span>
+              <div class="card-arrow" aria-hidden="true">→</div>
+            </div>
+          `;
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", (e.clientX - rect.left) + "px");
+            card.style.setProperty("--my", (e.clientY - rect.top) + "px");
+          });
+          cardsStack.appendChild(card);
+        });
+      }
+
+      // Modal
+      const backdrop = document.getElementById("modal-backdrop");
+      function openModal(s) {
+        currentSpecialist = s;
+        document.getElementById("modal-photo").src = s.photo;
+        document.getElementById("modal-photo").alt = s.name;
+        document.getElementById("modal-photo").style.objectPosition = s.photoPosition || "center 20%";
+        document.getElementById("modal-role").textContent = s.title;
+        document.getElementById("modal-name").textContent = s.name;
+        document.getElementById("modal-bio").textContent = s.bio || "";
+
+        document.getElementById("modal-scopes").innerHTML = (s.scopes || [])
+          .map((sc) => `<span class="modal-scope-pill">${escapeHtml(sc)}</span>`)
+          .join("");
+
+        document.getElementById("modal-education").innerHTML = (s.education || [])
+          .map((ed) => `<li>${escapeHtml(ed)}</li>`)
+          .join("");
+
+        document.getElementById("modal-approaches").innerHTML = (s.approaches || [])
+          .map((ap) => `<span class="chip">${escapeHtml(ap)}</span>`)
+          .join("");
+
+        document.getElementById("modal-areas").innerHTML = (s.areas || [])
+          .map((ar) => `<span class="chip">${escapeHtml(ar)}</span>`)
+          .join("");
+
+        const certs = s.certifications || [];
+        document.getElementById("modal-cert-section").style.display = certs.length ? "block" : "none";
+        document.getElementById("modal-certs").innerHTML = certs.map((c) => `<li>${escapeHtml(c)}</li>`).join("");
+
+        const exp = s.experience || [];
+        document.getElementById("modal-exp-section").style.display = exp.length ? "block" : "none";
+        document.getElementById("modal-exp").innerHTML = exp.map((e) => `<li>${escapeHtml(e)}</li>`).join("");
+
+        document.getElementById("modal-sessions").innerHTML = (s.sessions || [])
+          .map((se) => `<span class="chip">${escapeHtml(se)}</span>`)
+          .join("");
+
+        const waMsg = `Merhaba, ${s.title} ${s.name} için randevu ve detaylı bilgi almak istiyorum.`;
+        document.getElementById("modal-wa").href =
+          "https://wa.me/" + config.whatsapp + "?text=" + encodeURIComponent(waMsg);
+
+        history.replaceState(null, "", "#uzman=" + encodeURIComponent(s.id));
+        backdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        backdrop.classList.remove("open");
+        document.body.style.overflow = "";
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+
+      document.getElementById("modal-close").onclick = closeModal;
+      backdrop.onclick = (e) => {
+        if (e.target === backdrop) closeModal();
+      };
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+      });
+
+      document.getElementById("modal-copy-link").onclick = () => {
+        const url = window.location.href;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(() => showToast("Uzman bağlantısı kopyalandı!"));
+        } else {
+          showToast(url);
+        }
+      };
+
+      function showToast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, "&#39;");
+      }
+
+      renderFilters();
+      renderCards();
+
+      // Deep-link support (#uzman=idil-ayna)
+      if (window.location.hash.startsWith("#uzman=")) {
+        const id = decodeURIComponent(window.location.hash.replace("#uzman=", ""));
+        const found = specialists.find((s) => s.id === id);
+        if (found) openModal(found);
+      }
+    })();
+  </script>
+</body>
+</html>
